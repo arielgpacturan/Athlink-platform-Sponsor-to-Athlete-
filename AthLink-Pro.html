@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060810">
+<title>AthLink — Athlete × Sponsor Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ATHLINK — Production CSS  |  Mobile-First Design System
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg:#060810; --bg2:#0A0E18; --bg-card:rgba(255,255,255,0.022); --bg-card-h:rgba(255,255,255,0.042);
+  --bdr:rgba(255,255,255,0.055); --bdr-l:rgba(255,255,255,0.1);
+  --acc:#00E68A; --acc-d:rgba(0,230,138,0.1); --acc-g:rgba(0,230,138,0.22);
+  --sec:#00B8D4; --sec-d:rgba(0,184,212,0.1);
+  --warn:#FFB800; --warn-d:rgba(255,184,0,0.1);
+  --err:#FF5A5A;
+  --txt:#E8E8EC; --txt-d:rgba(255,255,255,0.44); --txt-m:rgba(255,255,255,0.22);
+  --rad:14px; --rad-s:10px; --rad-xs:6px;
+  --font:'Outfit',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+  --nav-h:68px;
+  --header-h:56px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{
+  height:100%;overflow:hidden;font-family:var(--font);color:var(--txt);
+  background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overscroll-behavior:none;touch-action:pan-y;
+}
+::selection{background:rgba(0,230,138,0.3);color:#fff}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.06);border-radius:2px}
+input,textarea,button,select{font-family:inherit;-webkit-appearance:none;appearance:none}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,0.26)}
+textarea{resize:none}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ─── App Shell ─────────────────────────────────────── */
+#app{height:100dvh;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  background:radial-gradient(ellipse at 15% 0%,rgba(0,230,138,0.035) 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 100%,rgba(0,184,212,0.025) 0%,transparent 55%),var(--bg)}
+
+/* ─── Animations ────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideR{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes logoReveal{0%{opacity:0;transform:scale(.5) rotate(-8deg)}50%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{transform:scale(0);opacity:.5}100%{transform:scale(4);opacity:0}}
+@keyframes chatBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.a-fu{animation:fadeUp .45s ease both}.a-fi{animation:fadeIn .4s ease both}
+.a-sr{animation:slideR .4s ease both}.a-si{animation:scaleIn .3s ease both}
+
+/* ─── Utility ───────────────────────────────────────── */
+.flex{display:flex}.flex-col{flex-direction:column}.items-c{align-items:center}
+.justify-b{justify-content:space-between}.justify-c{justify-content:center}
+.gap-4{gap:4px}.gap-6{gap:6px}.gap-8{gap:8px}.gap-10{gap:10px}.gap-12{gap:12px}.gap-16{gap:16px}
+.w-full{width:100%}.text-c{text-align:center}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* ─── Cards & Surfaces ─────────────────────────────── */
+.card{background:var(--bg-card);border:1px solid var(--bdr);border-radius:var(--rad);transition:all .28s cubic-bezier(.4,0,.2,1)}
+.card-press{cursor:pointer;-webkit-user-select:none;user-select:none}
+.card-press:active{transform:scale(.985);background:var(--bg-card-h)}
+@media(hover:hover){.card-press:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(0,0,0,.25);background:var(--bg-card-h)}}
+.surface{background:rgba(255,255,255,0.025);border-radius:var(--rad-s)}
+
+/* ─── Buttons ───────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border:none;border-radius:var(--rad-s);font-weight:700;font-size:14px;cursor:pointer;transition:all .22s;letter-spacing:.01em;position:relative;overflow:hidden;-webkit-user-select:none}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,#00E68A,#00B8D4);color:#060810}
+.btn-p:disabled{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.25);cursor:default;transform:none}
+.btn-s{background:rgba(255,255,255,0.03);color:var(--txt);border:1px solid var(--bdr)}
+.btn-s:active{background:rgba(255,255,255,0.06)}
+.btn-ghost{background:none;border:none;color:var(--txt-d);padding:8px}
+.btn-icon{width:44px;height:44px;padding:0;border-radius:50%}
+
+/* ─── Inputs ────────────────────────────────────────── */
+.input{width:100%;padding:13px 16px;background:rgba(255,255,255,0.032);border:1.5px solid var(--bdr);border-radius:var(--rad-s);color:var(--txt);font-size:15px;outline:none;transition:border-color .2s,background .2s,box-shadow .2s}
+.input:focus{border-color:var(--acc);background:rgba(255,255,255,0.045);box-shadow:0 0 0 3px rgba(0,230,138,0.08)}
+.input-icon{padding-left:44px}
+.input-wrap{position:relative}
+.input-wrap .icon-l{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none;z-index:1}
+
+/* ─── Chips ─────────────────────────────────────────── */
+.chip{display:inline-flex;padding:9px 16px;border-radius:24px;border:1.5px solid var(--bdr);background:transparent;color:var(--txt-d);font-size:13px;font-weight:400;cursor:pointer;transition:all .2s;-webkit-user-select:none;white-space:nowrap}
+.chip:active{transform:scale(.96)}
+.chip.on{border-color:var(--acc);background:var(--acc-d);color:var(--acc);font-weight:600}
+.chip.on-sec{border-color:var(--sec);background:var(--sec-d);color:var(--sec);font-weight:600}
+.chip.dim{opacity:.3;cursor:default;pointer-events:none}
+.chip-sm{padding:4px 11px;font-size:11px;font-weight:600;border-radius:20px}
+
+/* ─── Badges ────────────────────────────────────────── */
+.badge{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.02em}
+.badge-acc{background:var(--acc-d);color:var(--acc)}
+.badge-sec{background:var(--sec-d);color:var(--sec)}
+.badge-warn{background:var(--warn-d);color:var(--warn)}
+
+/* ─── Match Ring ────────────────────────────────────── */
+.match-ring text{font-family:var(--font)}
+
+/* ─── Header ────────────────────────────────────────── */
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;padding-top:calc(10px + var(--safe-t));height:var(--header-h);border-bottom:1px solid var(--bdr);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,8,16,0.82);flex-shrink:0;z-index:90}
+.app-logo{display:flex;align-items:center;gap:10px}
+.app-logo-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:var(--bg)}
+.app-logo-text{font-weight:700;font-size:16px;letter-spacing:-.02em}
+.app-logo-text span{color:var(--acc)}
+.avatar-sm{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--bg)}
+
+/* ─── Bottom Nav ────────────────────────────────────── */
+.bottom-nav{display:flex;justify-content:space-around;align-items:center;padding:8px 0;padding-bottom:calc(12px + var(--safe-b));height:var(--nav-h);border-top:1px solid var(--bdr);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);background:rgba(6,8,16,0.9);flex-shrink:0;z-index:90}
+.nav-btn{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 18px;position:relative;-webkit-tap-highlight-color:transparent}
+.nav-btn .n-icon{font-size:20px;opacity:.35;transition:all .2s}
+.nav-btn .n-label{font-size:10px;font-weight:500;color:var(--txt-m);transition:all .2s}
+.nav-btn.active .n-icon{opacity:1}
+.nav-btn.active .n-label{font-weight:700;color:var(--acc)}
+.nav-btn.active::before{content:'';position:absolute;top:-8px;width:22px;height:3px;border-radius:2px;background:var(--acc)}
+.nav-dot{position:absolute;top:2px;right:12px;width:7px;height:7px;border-radius:50%;background:var(--err);animation:pulse 2s infinite}
+
+/* ─── Content Scroll ────────────────────────────────── */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:16px 20px calc(var(--nav-h) + 16px)}
+
+/* ─── Toast ─────────────────────────────────────────── */
+.toast{position:fixed;top:calc(16px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:9999;padding:11px 24px;border-radius:12px;background:rgba(0,230,138,0.12);border:1px solid var(--acc-g);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--acc);font-size:13px;font-weight:600;animation:scaleIn .25s ease;box-shadow:0 8px 28px rgba(0,230,138,.12);pointer-events:none}
+
+/* ─── Social Bar ────────────────────────────────────── */
+.social-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.social-item{background:rgba(255,255,255,0.025);border-radius:var(--rad-xs);padding:8px 4px;text-align:center;border:1px solid var(--bdr)}
+.social-item .s-label{font-size:10px;font-weight:700;margin-bottom:2px}
+.social-item .s-val{font-size:12px;font-weight:600;color:var(--txt)}
+
+/* ─── Profile Card ──────────────────────────────────── */
+.profile-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.035);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.profile-icon-lg{width:68px;height:68px;border-radius:18px;font-size:40px}
+
+/* ─── Chat ──────────────────────────────────────────── */
+.msg{max-width:78%;padding:11px 15px;font-size:13px;line-height:1.55;animation:scaleIn .18s ease both}
+.msg-me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:linear-gradient(135deg,#00E68A,#00B8D4);color:var(--bg);font-weight:600}
+.msg-them{align-self:flex-start;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,0.055);color:var(--txt)}
+.msg-sys{align-self:center;max-width:90%;border-radius:20px;background:rgba(255,255,255,0.025);color:var(--txt-m);font-size:11px;font-style:italic;text-align:center}
+.chat-input-bar{display:flex;gap:8px;padding-top:10px;border-top:1px solid var(--bdr);flex-shrink:0}
+.chat-input{flex:1;padding:11px 18px;border-radius:24px;background:rgba(255,255,255,0.035);border:1.5px solid var(--bdr);color:var(--txt);font-size:14px;outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--acc)}
+.chat-send{width:42px;height:42px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .2s}
+.chat-send.ready{background:linear-gradient(135deg,#00E68A,#00B8D4);color:var(--bg)}
+.chat-send.empty{background:rgba(255,255,255,0.05);color:var(--txt-m)}
+
+/* ─── Scout Chatbot ─────────────────────────────────── */
+.scout-fab{position:fixed;bottom:calc(var(--nav-h) + 16px + var(--safe-b));right:16px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00E68A,#00B8D4);border:none;cursor:pointer;z-index:95;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 24px rgba(0,230,138,.25);transition:all .25s}
+.scout-fab:active{transform:scale(.92)}
+.scout-fab.open{border-radius:16px;width:auto;padding:0 16px;height:44px;bottom:calc(var(--nav-h) + 380px + var(--safe-b));font-size:13px;font-weight:700;color:var(--bg);gap:6px}
+.scout-panel{position:fixed;bottom:calc(var(--nav-h) + 8px + var(--safe-b));right:12px;width:calc(100vw - 24px);max-width:360px;height:370px;background:var(--bg2);border:1px solid var(--bdr-l);border-radius:18px;z-index:94;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.5);animation:slideUp .3s ease both}
+.scout-header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--bdr);background:rgba(0,230,138,0.04)}
+.scout-body{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.scout-input-bar{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--bdr)}
+
+/* ─── Sponsor-Ready Score ───────────────────────────── */
+.score-ring-bg{stroke:rgba(255,255,255,0.05)}
+.score-ring-fill{transition:stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1)}
+
+/* ─── Lazy Load ─────────────────────────────────────── */
+.lazy-placeholder{background:linear-gradient(90deg,rgba(255,255,255,0.02) 25%,rgba(255,255,255,0.04) 50%,rgba(255,255,255,0.02) 75%);background-size:200% 100%;animation:shimmer 1.8s linear infinite;border-radius:var(--rad);min-height:80px}
+
+/* ─── Progress Bar ──────────────────────────────────── */
+.progress-track{height:4px;border-radius:2px;background:rgba(255,255,255,0.05);overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--sec));transition:width .5s cubic-bezier(.4,0,.2,1)}
+
+/* ─── Match Why Card ────────────────────────────────── */
+.match-why{margin-top:10px;padding:9px 12px;background:var(--acc-d);border-radius:var(--rad-s);border:1px solid var(--acc-g)}
+.match-why .mw-title{font-size:10px;color:var(--acc);font-weight:700;margin-bottom:4px;letter-spacing:.04em}
+.match-why .mw-item{font-size:11px;color:rgba(0,230,138,0.82);line-height:1.55}
+
+/* ─── Stat Grid ─────────────────────────────────────── */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{background:rgba(255,255,255,0.022);border:1px solid var(--bdr);border-radius:var(--rad-s);padding:14px}
+.stat-label{font-size:11px;color:var(--txt-m);margin-bottom:3px}
+.stat-val{font-size:20px;font-weight:800}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media(min-width:420px){
+  .content{padding:20px 28px calc(var(--nav-h) + 20px)}
+  .profile-icon{width:56px;height:56px;font-size:32px}
+}
+@media(min-width:768px){
+  .content{padding:24px 40px calc(var(--nav-h) + 24px)}
+  .discover-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .scout-panel{max-width:380px}
+}
+@media(min-width:1024px){
+  .content{max-width:900px;margin:0 auto;padding:28px 24px calc(var(--nav-h) + 28px)}
+  .discover-grid{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ATHLINK DATA ARCHITECTURE — Profiles, Matching, Social
+   ═══════════════════════════════════════════════════════════ */
+const DB = {
+  SPORTS:["Swimming","Track & Field","Boxing","Gymnastics","Cycling","Alpine Skiing","Basketball","Tennis","Football","Rugby","Surfing","MMA","Volleyball","Weightlifting"],
+  INDUSTRIES:["Health & Nutrition","Sportswear & Apparel","Technology","Finance","Automotive","Wellness & Lifestyle","Energy Drinks","Outdoor & Adventure","Media & Entertainment","Sustainability","Education"],
+  VALUES:["Sustainability","Mental Health","Youth Empowerment","Diversity & Inclusion","Community Impact","Innovation","Luxury & Premium","Adventure","Health & Fitness","Education","Environmental","Social Justice"],
+  LEVELS:["Amateur","Semi-Pro","Professional","Elite","Olympic"],
+  LOCATIONS:["North America","Europe","Asia","Africa","Latin America","Oceania","Middle East","Global"],
+
+  // ─── Matching Algorithm Weights ────────────────────
+  MATCH_WEIGHTS:{
+    audienceNiche:  0.35,
+    engagementRate: 0.25,
+    location:       0.20,
+    valuesAlign:    0.12,
+    growthTrend:    0.05,
+    verification:   0.03,
+  },
+
+  // ─── Social Platform Config ────────────────────────
+  PLATFORMS:{
+    instagram:{ key:"ig", label:"Instagram", short:"IG", color:"#E1306C", icon:"📸", apiReady:true },
+    tiktok:   { key:"tt", label:"TikTok",    short:"TT", color:"#ff0050", icon:"🎵", apiReady:true },
+    twitter:  { key:"x",  label:"X",         short:"𝕏",  color:"#1DA1F2", icon:"",   apiReady:true },
+    youtube:  { key:"yt", label:"YouTube",   short:"YT", color:"#FF0000", icon:"▶",  apiReady:true },
+    linkedin: { key:"li", label:"LinkedIn",  short:"LI", color:"#0A66C2", icon:"💼", apiReady:false },
+  },
+
+  // ─── Sponsor-Ready Score Factors ───────────────────
+  SPONSOR_SCORE_FACTORS:[
+    { id:"profile",    label:"Profile Completeness", weight:20, tip:"Fill out all profile fields including bio and goals" },
+    { id:"socials",    label:"Social Media Connected",weight:25, tip:"Connect at least 2 social platforms for best visibility" },
+    { id:"engagement", label:"Engagement Quality",    weight:20, tip:"Post consistently and engage with your audience" },
+    { id:"values",     label:"Values Defined",        weight:15, tip:"Select values that authentically represent your brand" },
+    { id:"verified",   label:"Identity Verified",     weight:10, tip:"Verify your identity to build trust with sponsors" },
+    { id:"content",    label:"Content Quality",       weight:10, tip:"Upload high-quality photos and achievement proof" },
+  ],
+
+  // ─── User Profile Schema ───────────────────────────
+  createAthleteProfile(data) {
+    return {
+      id: data.id || 'u_' + Date.now(),
+      type: 'athlete',
+      name: data.name || '',
+      sport: data.sport || '',
+      level: data.level || '',
+      country: data.country || '',
+      city: data.city || '',
+      age: data.age || null,
+      gender: data.gender || '',
+      bio: data.bio || '',
+      goals: data.goals || '',
+      values: data.values || [],
+      location: data.location || '',
+      // Social media
+      socials: {
+        ig: { handle:'', followers:0, engagement:0, connected:false, ...(data.socials?.ig||{}) },
+        tt: { handle:'', followers:0, engagement:0, connected:false, ...(data.socials?.tt||{}) },
+        x:  { handle:'', followers:0, engagement:0, connected:false, ...(data.socials?.x||{}) },
+        yt: { handle:'', followers:0, engagement:0, connected:false, ...(data.socials?.yt||{}) },
+      },
+      totalFollowers: 0,
+      avgEngagement: 0,
+      monthlyGrowth: 0,
+      audienceDemo: { ageRange:'', genderSplit:'', topGeos:'' },
+      // Sponsorship
+      askingRange: data.askingRange || '',
+      availability: data.availability || 'Open',
+      achievements: data.achievements || [],
+      // Meta
+      verified: data.verified || false,
+      sponsorScore: 0,
+      createdAt: Date.now(),
+      lastActive: Date.now(),
+    };
+  },
+
+  createSponsorProfile(data) {
+    return {
+      id: data.id || 's_' + Date.now(),
+      type: 'sponsor',
+      name: data.name || '',
+      industry: data.industry || '',
+      bio: data.bio || '',
+      values: data.values || [],
+      location: data.location || '',
+      budget: data.budget || '',
+      targetDemo: data.targetDemo || '',
+      lookingFor: data.lookingFor || [],
+      preferredSports: data.preferredSports || [],
+      preferredLocations: data.preferredLocations || [],
+      activeDeals: data.activeDeals || 0,
+      avgDealLength: data.avgDealLength || '',
+      verified: data.verified || false,
+      logo: data.logo || '🏢',
+      createdAt: Date.now(),
+      lastActive: Date.now(),
+    };
+  },
+
+  // ─── Mock Athletes ─────────────────────────────────
+  ATHLETES: [
+    {id:"a1",type:"athlete",name:"Maya Chen",sport:"Swimming",level:"Olympic",country:"USA",location:"North America",age:24,bio:"Two-time Olympic medalist. Passionate about youth swimming programs and mental health advocacy.",img:"🏊‍♀️",achievements:["2024 Olympic Gold","World Record 200m Butterfly","NCAA Champion","SI Top 40 Under 40"],goals:"2028 LA Olympics — Multiple Gold Medals",values:["Mental Health","Youth Empowerment","Health & Fitness"],socials:{ig:{handle:"@mayachen",followers:385000,engagement:4.8,connected:true},tt:{handle:"@mayaswims",followers:890000,engagement:6.2,connected:true},x:{handle:"@mayachen",followers:120000,engagement:3.1,connected:true},yt:{handle:"Maya Chen",followers:245000,engagement:5.5,connected:true}},totalFollowers:1640000,avgEngagement:4.8,monthlyGrowth:12.3,audienceDemo:{ageRange:"18-34: 72%",genderSplit:"Female: 61%",topGeos:"USA 45%, EU 28%, Asia 18%"},askingRange:"$10K-25K/yr",availability:"Open",verified:true,sponsorScore:88},
+    {id:"a2",type:"athlete",name:"James Okafor",sport:"Track & Field",level:"Professional",country:"Nigeria",location:"Africa",age:27,bio:"Fastest man in Africa. Inspiring next-gen African sprinters and promoting education.",img:"🏃‍♂️",achievements:["Commonwealth Gold 100m","Diamond League Winner","African Record Holder","UNICEF Ambassador"],goals:"Break 9.8s barrier, 2028 Olympics podium",values:["Youth Empowerment","Education","Community Impact"],socials:{ig:{handle:"@jamesokafor",followers:290000,engagement:5.2,connected:true},tt:{handle:"@okaforspeed",followers:520000,engagement:7.1,connected:true},x:{handle:"@jamesokafor",followers:85000,engagement:2.8,connected:true},yt:{handle:"James Okafor",followers:180000,engagement:4.3,connected:true}},totalFollowers:1075000,avgEngagement:5.2,monthlyGrowth:18.7,audienceDemo:{ageRange:"16-30: 78%",genderSplit:"Male: 58%",topGeos:"Africa 40%, EU 30%, USA 20%"},askingRange:"$20K-50K/yr",availability:"Selective",verified:true,sponsorScore:82},
+    {id:"a3",type:"athlete",name:"Sofia Andersson",sport:"Alpine Skiing",level:"Elite",country:"Sweden",location:"Europe",age:22,bio:"Living at 130km/h. Strong advocate for environmental sustainability in winter sports.",img:"⛷️",achievements:["World Cup Podium x3","Junior World Champion","Swedish Athlete of Year","Green Sports Alliance"],goals:"Overall World Cup title, 2026 Milano Olympics",values:["Sustainability","Adventure","Environmental"],socials:{ig:{handle:"@sofiaski",followers:210000,engagement:6.1,connected:true},tt:{handle:"@sofiaslopes",followers:430000,engagement:8.2,connected:true},x:{handle:"@sofiaandersson",followers:65000,engagement:3.4,connected:true},yt:{handle:"Sofia Ski",followers:95000,engagement:5.8,connected:true}},totalFollowers:800000,avgEngagement:6.1,monthlyGrowth:22.1,audienceDemo:{ageRange:"20-35: 68%",genderSplit:"Female: 54%",topGeos:"EU 55%, USA 25%, Asia 12%"},askingRange:"$15K-30K/yr",availability:"Open",verified:true,sponsorScore:79},
+    {id:"a4",type:"athlete",name:"Diego Martinez",sport:"Boxing",level:"Professional",country:"Mexico",location:"Latin America",age:29,bio:"From Guadalajara streets to world champion. Fighting for my community. Streetwear culture enthusiast.",img:"🥊",achievements:["WBC Lightweight Champion","30-1 Record","Ring Magazine Top 10","ESPN Fighter of Year Nom."],goals:"Unify lightweight division, youth boxing foundation",values:["Community Impact","Youth Empowerment","Social Justice"],socials:{ig:{handle:"@diegofight",followers:580000,engagement:3.9,connected:true},tt:{handle:"@diegomartinez",followers:1200000,engagement:5.4,connected:true},x:{handle:"@diegomtz",followers:190000,engagement:2.5,connected:true},yt:{handle:"Diego Martinez Boxing",followers:420000,engagement:4.8,connected:true}},totalFollowers:2390000,avgEngagement:3.9,monthlyGrowth:8.4,audienceDemo:{ageRange:"18-40: 82%",genderSplit:"Male: 71%",topGeos:"LATAM 45%, USA 35%, EU 15%"},askingRange:"$40K-100K/yr",availability:"Limited",verified:true,sponsorScore:85},
+    {id:"a5",type:"athlete",name:"Aisha Patel",sport:"Gymnastics",level:"Olympic",country:"UK",location:"Europe",age:20,bio:"Defying gravity. Mental health advocate and proud South Asian representation in gymnastics.",img:"🤸‍♀️",achievements:["European Champion","Olympic Bronze","British Record","BBC Young Sports Personality"],goals:"2028 Olympics All-Around Gold, activewear line",values:["Mental Health","Diversity & Inclusion","Health & Fitness"],socials:{ig:{handle:"@aishagym",followers:480000,engagement:7.3,connected:true},tt:{handle:"@aishapatel",followers:1500000,engagement:9.1,connected:true},x:{handle:"@aishapatel",followers:140000,engagement:4.2,connected:true},yt:{handle:"Aisha Patel",followers:310000,engagement:6.5,connected:true}},totalFollowers:2430000,avgEngagement:7.3,monthlyGrowth:28.5,audienceDemo:{ageRange:"14-28: 81%",genderSplit:"Female: 74%",topGeos:"UK 35%, USA 30%, S.Asia 20%"},askingRange:"$25K-60K/yr",availability:"Open",verified:true,sponsorScore:94},
+    {id:"a6",type:"athlete",name:"Luca Rossi",sport:"Cycling",level:"Professional",country:"Italy",location:"Europe",age:31,bio:"Climbing mountains on two wheels. Nutrition science nerd. Endurance sports and Italian culture.",img:"🚴‍♂️",achievements:["Giro d'Italia Stage Winner x2","National Champion","Tour de France Top 10","Strava Ambassador"],goals:"Grand Tour podium, nutrition brand launch",values:["Health & Fitness","Sustainability","Adventure"],socials:{ig:{handle:"@lucarossi",followers:250000,engagement:4.5,connected:true},tt:{handle:"@lucacycles",followers:340000,engagement:5.8,connected:true},x:{handle:"@lucarossi",followers:95000,engagement:2.9,connected:true},yt:{handle:"Luca Rossi Cycling",followers:175000,engagement:4.2,connected:true}},totalFollowers:860000,avgEngagement:4.5,monthlyGrowth:9.8,audienceDemo:{ageRange:"25-45: 70%",genderSplit:"Male: 63%",topGeos:"EU 60%, USA 22%, Asia 10%"},askingRange:"$12K-28K/yr",availability:"Open",verified:true,sponsorScore:73},
+    {id:"a7",type:"athlete",name:"Keiko Tanaka",sport:"Tennis",level:"Professional",country:"Japan",location:"Asia",age:25,bio:"Top 20 WTA player. Tech enthusiast bridging sports with pop culture.",img:"🎾",achievements:["WTA Top 20","Australian Open QF","Fed Cup Winner","Asian Games Gold"],goals:"Grand Slam semifinal, tech startup investment",values:["Innovation","Education","Diversity & Inclusion"],socials:{ig:{handle:"@keikoten",followers:320000,engagement:5.8,connected:true},tt:{handle:"@keikotanaka",followers:670000,engagement:7.4,connected:true},x:{handle:"@keikoten",followers:180000,engagement:3.6,connected:true},yt:{handle:"Keiko Tennis",followers:220000,engagement:5.1,connected:true}},totalFollowers:1390000,avgEngagement:5.8,monthlyGrowth:15.2,audienceDemo:{ageRange:"18-35: 75%",genderSplit:"Female: 56%",topGeos:"Asia 48%, USA 25%, EU 20%"},askingRange:"$30K-70K/yr",availability:"Selective",verified:true,sponsorScore:81},
+    {id:"a8",type:"athlete",name:"Marcus Williams",sport:"Basketball",level:"Professional",country:"USA",location:"North America",age:26,bio:"G-League standout on the rise. Community basketball camps and sneaker culture advocate.",img:"🏀",achievements:["G-League All-Star","NCAA Final Four","McDonald's All-American","Dunk Contest Winner"],goals:"NBA roster spot, community basketball academy",values:["Community Impact","Youth Empowerment","Education"],socials:{ig:{handle:"@marcuswill",followers:195000,engagement:6.4,connected:true},tt:{handle:"@marcushoops",followers:410000,engagement:8.8,connected:true},x:{handle:"@marcuswill",followers:88000,engagement:3.2,connected:true},yt:{handle:"Marcus Williams",followers:130000,engagement:5.7,connected:true}},totalFollowers:823000,avgEngagement:6.4,monthlyGrowth:31.2,audienceDemo:{ageRange:"16-30: 85%",genderSplit:"Male: 68%",topGeos:"USA 65%, EU 18%, Africa 10%"},askingRange:"$8K-20K/yr",availability:"Open",verified:true,sponsorScore:76},
+  ],
+
+  // ─── Mock Sponsors ─────────────────────────────────
+  SPONSORS: [
+    {id:"s1",type:"sponsor",name:"VitalEdge Nutrition",industry:"Health & Nutrition",logo:"🧬",bio:"Leading sports nutrition brand. We fuel champions with science-backed supplements.",budget:"$50K-200K/yr",targetDemo:"Health-conscious 18-40",values:["Health & Fitness","Innovation","Sustainability"],lookingFor:["High engagement athletes","Fitness/wellness creators","Olympic-level competitors"],preferredSports:["Swimming","Cycling","Gymnastics","Track & Field"],preferredLocations:["North America","Europe"],activeDeals:12,avgDealLength:"18 months",location:"North America",verified:true},
+    {id:"s2",type:"sponsor",name:"UrbanPulse Apparel",industry:"Sportswear & Apparel",logo:"👟",bio:"Streetwear meets athletics. Athletes who bridge sports and culture.",budget:"$100K-500K/yr",targetDemo:"Gen Z & Millennials",values:["Community Impact","Youth Empowerment","Diversity & Inclusion"],lookingFor:["Athletes with cultural influence","Combat/urban sports","Strong TikTok presence"],preferredSports:["Boxing","Basketball","MMA","Football"],preferredLocations:["North America","Latin America","Europe"],activeDeals:8,avgDealLength:"12 months",location:"North America",verified:true},
+    {id:"s3",type:"sponsor",name:"GreenPeak Outdoors",industry:"Outdoor & Adventure",logo:"🏔️",bio:"Sustainable outdoor gear for the conscious adventurer.",budget:"$25K-150K/yr",targetDemo:"Eco-conscious 25-45",values:["Sustainability","Environmental","Adventure"],lookingFor:["Winter/outdoor athletes","Environmental advocates","European market reach"],preferredSports:["Alpine Skiing","Cycling","Surfing"],preferredLocations:["Europe","North America","Oceania"],activeDeals:15,avgDealLength:"24 months",location:"Europe",verified:true},
+    {id:"s4",type:"sponsor",name:"MindSpace Wellness",industry:"Wellness & Lifestyle",logo:"🧠",bio:"Mental wellness technology. Peak performance starts with mental health.",budget:"$75K-300K/yr",targetDemo:"Women 20-40, wellness",values:["Mental Health","Diversity & Inclusion","Innovation"],lookingFor:["Mental health advocates","Female athletes","High social engagement"],preferredSports:["Gymnastics","Swimming","Tennis","Yoga"],preferredLocations:["Europe","North America","Asia"],activeDeals:6,avgDealLength:"12 months",location:"Europe",verified:true},
+    {id:"s5",type:"sponsor",name:"TechVelocity",industry:"Technology",logo:"⚡",bio:"Wearable tech and performance analytics. Co-develop and promote products.",budget:"$30K-120K/yr",targetDemo:"Tech-savvy 18-35",values:["Innovation","Health & Fitness","Education"],lookingFor:["Tech-enthusiast athletes","Data-driven sports","Content creators"],preferredSports:["Tennis","Cycling","Swimming","Track & Field"],preferredLocations:["Asia","North America","Europe"],activeDeals:4,avgDealLength:"6 months",location:"Asia",verified:true},
+    {id:"s6",type:"sponsor",name:"Crown Automotive",industry:"Automotive",logo:"🏎️",bio:"Luxury electric vehicles. Elite athletes embodying precision and sustainable luxury.",budget:"$200K-1M/yr",targetDemo:"Affluent 30-55",values:["Luxury & Premium","Sustainability","Innovation"],lookingFor:["Elite/Olympic athletes","Premium brand alignment","Global reach"],preferredSports:["Tennis","Alpine Skiing","Swimming","Cycling"],preferredLocations:["Global"],activeDeals:3,avgDealLength:"36 months",location:"Global",verified:true},
+  ],
+};
+/* ═══════════════════════════════════════════════════════════
+   ATHLINK ENGINE — Matching Algorithm, Scores, Persistence
+   ═══════════════════════════════════════════════════════════ */
+
+const Engine = {
+  // ─── MATCHING ALGORITHM ────────────────────────────────
+  // Weights: Audience Niche 35%, Engagement 25%, Location 20%, Values 12%, Growth 5%, Verified 3%
+  calcMatch(athlete, sponsor) {
+    const W = DB.MATCH_WEIGHTS;
+    let score = 0;
+
+    // 1) Audience Niche (35%) — sport alignment with sponsor preferred sports
+    const sportMatch = sponsor.preferredSports && sponsor.preferredSports.length > 0
+      ? sponsor.preferredSports.includes(athlete.sport) ? 1 : 0.3
+      : 0.5;
+    score += sportMatch * W.audienceNiche * 100;
+
+    // 2) Engagement Rate (25%) — normalized 0-10% scale
+    const eng = athlete.avgEngagement || 0;
+    const engScore = Math.min(eng / 8, 1);
+    score += engScore * W.engagementRate * 100;
+
+    // 3) Location (20%) — geographic alignment
+    const locMatch = this.calcLocationMatch(athlete, sponsor);
+    score += locMatch * W.location * 100;
+
+    // 4) Values Alignment (12%) — shared values ratio
+    const sharedVals = (athlete.values || []).filter(v => (sponsor.values || []).includes(v));
+    const maxVals = Math.max((athlete.values || []).length, (sponsor.values || []).length, 1);
+    score += (sharedVals.length / maxVals) * W.valuesAlign * 100;
+
+    // 5) Growth Trend (5%) — monthly growth rate
+    const growthScore = Math.min((athlete.monthlyGrowth || 0) / 30, 1);
+    score += growthScore * W.growthTrend * 100;
+
+    // 6) Verification (3%) — trust bonus
+    if (athlete.verified) score += W.verification * 100;
+
+    return Math.min(Math.round(score), 99);
+  },
+
+  calcLocationMatch(athlete, sponsor) {
+    if (!sponsor.preferredLocations || sponsor.preferredLocations.length === 0) return 0.5;
+    if (sponsor.preferredLocations.includes("Global")) return 0.9;
+    if (sponsor.preferredLocations.includes(athlete.location)) return 1;
+    // Partial: same continent adjacency
+    const adj = {
+      "North America": ["Latin America"],
+      "Europe": ["Africa", "Middle East"],
+      "Asia": ["Oceania", "Middle East"],
+    };
+    for (const loc of sponsor.preferredLocations) {
+      if (adj[loc] && adj[loc].includes(athlete.location)) return 0.5;
+    }
+    return 0.15;
+  },
+
+  getMatchReasons(athlete, sponsor) {
+    const reasons = [];
+    const shared = (athlete.values||[]).filter(v => (sponsor.values||[]).includes(v));
+    if (shared.length > 0) reasons.push("Shared values: " + shared.join(", "));
+    if (sponsor.preferredSports && sponsor.preferredSports.includes(athlete.sport))
+      reasons.push("Sport aligns with sponsor niche (" + athlete.sport + ")");
+    if (athlete.avgEngagement > 5) reasons.push("Outstanding engagement rate (" + athlete.avgEngagement + "%)");
+    if (athlete.monthlyGrowth > 15) reasons.push("Rapid audience growth (+" + athlete.monthlyGrowth + "%/mo)");
+    if (athlete.totalFollowers > 1000000) reasons.push("Massive reach (" + fmt(athlete.totalFollowers) + " followers)");
+    if (athlete.verified) reasons.push("Verified athlete profile ✓");
+    const locMatch = this.calcLocationMatch(athlete, sponsor);
+    if (locMatch >= 0.9) reasons.push("Geographic alignment with target market");
+    return reasons.slice(0, 5);
+  },
+
+  // Reverse match: sponsor score from athlete perspective
+  calcSponsorFit(sponsor, athlete) {
+    let s = 50;
+    const shared = (athlete.values||[]).filter(v => (sponsor.values||[]).includes(v));
+    s += shared.length * 8;
+    if (sponsor.preferredSports && sponsor.preferredSports.includes(athlete.sport)) s += 15;
+    if (sponsor.verified) s += 5;
+    const locMatch = this.calcLocationMatch(athlete, sponsor);
+    s += locMatch * 12;
+    return Math.min(Math.round(s), 99);
+  },
+
+  // ─── SPONSOR-READY SCORE ───────────────────────────────
+  calcSponsorScore(profile) {
+    let score = 0;
+    const factors = DB.SPONSOR_SCORE_FACTORS;
+    // Profile completeness
+    const fields = [profile.name, profile.sport, profile.level, profile.bio, profile.goals];
+    const filled = fields.filter(f => f && f.length > 0).length;
+    score += (filled / fields.length) * factors.find(f=>f.id==='profile').weight;
+    // Socials connected
+    const socKeys = ['ig','tt','x','yt'];
+    const connected = socKeys.filter(k => profile.socials && profile.socials[k] && profile.socials[k].connected).length;
+    score += (connected / socKeys.length) * factors.find(f=>f.id==='socials').weight;
+    // Engagement
+    const eng = profile.avgEngagement || 0;
+    score += Math.min(eng / 7, 1) * factors.find(f=>f.id==='engagement').weight;
+    // Values
+    const vals = (profile.values || []).length;
+    score += Math.min(vals / 3, 1) * factors.find(f=>f.id==='values').weight;
+    // Verified
+    if (profile.verified) score += factors.find(f=>f.id==='verified').weight;
+    // Content (based on achievements)
+    const achCount = (profile.achievements || []).length;
+    score += Math.min(achCount / 4, 1) * factors.find(f=>f.id==='content').weight;
+
+    return Math.round(score);
+  },
+
+  getSponsorScoreTips(profile) {
+    const tips = [];
+    if (!profile.bio || profile.bio.length < 20) tips.push("Add a compelling bio (50+ characters) to attract sponsors");
+    const socKeys = ['ig','tt','x','yt'];
+    const connected = socKeys.filter(k => profile.socials && profile.socials[k] && profile.socials[k].connected).length;
+    if (connected < 2) tips.push("Connect at least 2 social media accounts");
+    if ((profile.values||[]).length < 3) tips.push("Select 3 core values to improve matching accuracy");
+    if (!profile.goals) tips.push("Define your sporting goals — sponsors love ambition");
+    if (!profile.verified) tips.push("Verify your identity to build sponsor trust");
+    if ((profile.achievements||[]).length < 2) tips.push("Add your top achievements to showcase your track record");
+    return tips.slice(0, 3);
+  },
+
+  // ─── GET ALL MATCHES (sorted) ──────────────────────────
+  getMatches(userType, userProfile) {
+    if (userType === 'sponsor') {
+      return DB.ATHLETES.map(a => ({
+        ...a,
+        matchScore: this.calcMatch(a, userProfile || { values:[], preferredSports:[], preferredLocations:[] }),
+        matchReasons: this.getMatchReasons(a, userProfile || { values:[], preferredSports:[], preferredLocations:[] }),
+      })).sort((a,b) => b.matchScore - a.matchScore);
+    } else {
+      return DB.SPONSORS.map(s => ({
+        ...s,
+        matchScore: this.calcSponsorFit(s, userProfile || { values:[], sport:'', location:'' }),
+        matchReasons: this.getMatchReasons(userProfile || { values:[] }, s),
+      })).sort((a,b) => b.matchScore - a.matchScore);
+    }
+  },
+};
+
+// ─── PERSISTENCE (localStorage) ──────────────────────────
+const Store = {
+  PREFIX: 'athlink_',
+
+  save(key, data) {
+    try {
+      localStorage.setItem(this.PREFIX + key, JSON.stringify(data));
+      return true;
+    } catch(e) { console.warn('Store.save failed:', e); return false; }
+  },
+
+  load(key, fallback) {
+    try {
+      const raw = localStorage.getItem(this.PREFIX + key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch(e) { return fallback; }
+  },
+
+  remove(key) {
+    localStorage.removeItem(this.PREFIX + key);
+  },
+
+  clear() {
+    Object.keys(localStorage).filter(k => k.startsWith(this.PREFIX)).forEach(k => localStorage.removeItem(k));
+  },
+
+  // Save full app state
+  saveState(state) {
+    this.save('state', {
+      screen: state.screen,
+      userType: state.userType,
+      step: state.step,
+      tab: state.tab,
+      ob: state.ob,
+      saved: state.saved,
+      chats: state.chats,
+    });
+  },
+
+  loadState() {
+    return this.load('state', null);
+  },
+};
+
+// ─── SOCIAL MEDIA API INTEGRATION LAYER ──────────────────
+const SocialAPI = {
+  // Simulated API calls - in production, these hit real endpoints
+  async fetchInstagramProfile(handle) {
+    // In production: fetch('https://graph.instagram.com/me?fields=id,username,media_count,followers_count&access_token=...')
+    await this._delay(800);
+    return { followers: Math.floor(Math.random()*500000)+50000, engagement: +(Math.random()*6+2).toFixed(1), posts: Math.floor(Math.random()*500)+100, connected: true };
+  },
+
+  async fetchTikTokProfile(handle) {
+    await this._delay(600);
+    return { followers: Math.floor(Math.random()*1000000)+100000, engagement: +(Math.random()*8+3).toFixed(1), videos: Math.floor(Math.random()*300)+50, connected: true };
+  },
+
+  async fetchTwitterProfile(handle) {
+    await this._delay(500);
+    return { followers: Math.floor(Math.random()*200000)+20000, engagement: +(Math.random()*4+1).toFixed(1), tweets: Math.floor(Math.random()*5000)+500, connected: true };
+  },
+
+  async fetchYouTubeProfile(handle) {
+    await this._delay(700);
+    return { followers: Math.floor(Math.random()*300000)+30000, engagement: +(Math.random()*5+2).toFixed(1), videos: Math.floor(Math.random()*200)+20, connected: true };
+  },
+
+  async connectPlatform(platform, handle) {
+    if (!handle || handle.length < 2) return null;
+    const methods = { ig: this.fetchInstagramProfile, tt: this.fetchTikTokProfile, x: this.fetchTwitterProfile, yt: this.fetchYouTubeProfile };
+    if (methods[platform]) return await methods[platform](handle);
+    return null;
+  },
+
+  _delay(ms) { return new Promise(r => setTimeout(r, ms)); },
+};
+
+// ─── UTILITY ─────────────────────────────────────────────
+function fmt(n) { return n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?(n/1e3).toFixed(0)+"K":n+""; }
+function escHtml(s) { const d=document.createElement('div');d.textContent=s;return d.innerHTML; }
+function debounce(fn,ms){let t;return function(...a){clearTimeout(t);t=setTimeout(()=>fn.apply(this,a),ms)}}
+/* ═══════════════════════════════════════════════════════════
+   ATHLINK SCOUT — AI Chatbot + UI Helpers
+   ═══════════════════════════════════════════════════════════ */
+
+const Scout = {
+  open: false,
+  messages: [],
+  typing: false,
+
+  init() {
+    this.messages = [
+      { from:'bot', text:"Hey! I'm Scout, your AthLink AI assistant 🤖 I can help you:" },
+      { from:'bot', text:"🏅 Athletes — Improve your Sponsor-Ready score\n🏢 Sponsors — Filter athletes by niche & reach\n\nWhat can I help with?" },
+    ];
+  },
+
+  toggle() {
+    this.open = !this.open;
+    render();
+    if (this.open) setTimeout(()=>{ const b=document.getElementById('scoutBody'); if(b) b.scrollTop=b.scrollHeight; },100);
+  },
+
+  async send(text) {
+    if (!text.trim() || this.typing) return;
+    this.messages.push({ from:'user', text: text.trim() });
+    this.typing = true;
+    render();
+    // Scroll to bottom
+    setTimeout(()=>{ const b=document.getElementById('scoutBody'); if(b) b.scrollTop=b.scrollHeight; },50);
+
+    await new Promise(r => setTimeout(r, 800 + Math.random()*1200));
+    const response = this.generateResponse(text.trim().toLowerCase());
+    this.messages.push({ from:'bot', text: response });
+    this.typing = false;
+    render();
+    setTimeout(()=>{ const b=document.getElementById('scoutBody'); if(b) b.scrollTop=b.scrollHeight; },50);
+  },
+
+  generateResponse(input) {
+    const isAthlete = S.userType === 'athlete';
+
+    // Score improvement
+    if (input.includes('score') || input.includes('improve') || input.includes('sponsor-ready') || input.includes('ready')) {
+      if (isAthlete) {
+        const tips = Engine.getSponsorScoreTips(S.ob);
+        return "Here's how to boost your Sponsor-Ready score:\n\n" + tips.map((t,i)=>`${i+1}. ${t}`).join('\n') + "\n\nWant specific advice on any of these?";
+      }
+      return "Your match quality improves when you:\n1. Select more specific values\n2. Define preferred sports\n3. Set clear audience demographics\n\nWant me to help with any of these?";
+    }
+
+    // Filter/search athletes
+    if (input.includes('filter') || input.includes('find') || input.includes('search') || input.includes('niche')) {
+      if (!isAthlete) {
+        const matches = Engine.getMatches('sponsor', { values: S.ob.values, preferredSports: [], preferredLocations: [] });
+        const top3 = matches.slice(0,3);
+        return "Based on your profile, here are your top matches:\n\n" +
+          top3.map((a,i) => `${i+1}. ${a.name} (${a.sport}) — ${a.matchScore}% match, ${fmt(a.totalFollowers)} reach`).join('\n') +
+          "\n\nWant me to filter by a specific sport or region?";
+      }
+      return "Let me find sponsors for you! Your top matches are in the Discover tab. Try filtering by:\n• Industry type\n• Budget range\n• Shared values";
+    }
+
+    // Engagement
+    if (input.includes('engagement') || input.includes('followers') || input.includes('social')) {
+      if (isAthlete) {
+        return "To boost engagement (key for sponsors!):\n\n📸 Post 3-5x/week consistently\n💬 Reply to every comment for 30 min after posting\n🎥 Use Reels/TikTok — they get 2-3x more reach\n📊 Share behind-the-scenes training content\n\nSponsors weight engagement at 25% of the match score!";
+      }
+      return "Athletes with the highest engagement on our platform:\n\n1. Aisha Patel — 7.3% avg engagement\n2. Marcus Williams — 6.4%\n3. Sofia Andersson — 6.1%\n\nShall I show you their profiles?";
+    }
+
+    // Reach
+    if (input.includes('reach') || input.includes('audience')) {
+      return "Athletes with the largest total reach:\n\n1. Aisha Patel — 2.4M total followers\n2. Diego Martinez — 2.4M\n3. Maya Chen — 1.6M\n\nRemember: engagement rate matters more than raw numbers! A 5% engagement rate on 500K is more valuable than 1% on 2M.";
+    }
+
+    // Values
+    if (input.includes('value') || input.includes('brand') || input.includes('align')) {
+      return "Values alignment is crucial for authentic partnerships!\n\n🔥 Trending values on AthLink:\n• Mental Health (+120% searches)\n• Sustainability (+89%)\n• Diversity & Inclusion (+67%)\n\nMake sure your profile values match what you truly stand for — authenticity drives the best partnerships.";
+    }
+
+    // Sport specific
+    const sports = DB.SPORTS.map(s=>s.toLowerCase());
+    const foundSport = sports.find(s => input.includes(s.toLowerCase()));
+    if (foundSport) {
+      const athletes = DB.ATHLETES.filter(a => a.sport.toLowerCase() === foundSport);
+      if (athletes.length > 0) {
+        return `${foundSport.charAt(0).toUpperCase()+foundSport.slice(1)} athletes on AthLink:\n\n` +
+          athletes.map(a => `• ${a.name} — ${a.level}, ${fmt(a.totalFollowers)} reach, ${a.avgEngagement}% eng`).join('\n') +
+          "\n\nTap on any match in Discover to see their full profile!";
+      }
+      return `We're growing our ${foundSport} roster! Check back soon for more athletes in this category.`;
+    }
+
+    // Help
+    if (input.includes('help') || input.includes('how') || input.includes('what')) {
+      return "I can help with:\n\n🎯 \"How do I improve my score?\" — Get personalized tips\n🔍 \"Find basketball athletes\" — Filter by sport\n📊 \"Show engagement tips\" — Boost your metrics\n🤝 \"Best match for me\" — See top recommendations\n💡 \"What values are trending\" — Market insights\n\nJust ask!";
+    }
+
+    // Greeting
+    if (input.includes('hi') || input.includes('hello') || input.includes('hey')) {
+      return `Hey there! 👋 I'm Scout, ready to help you ${isAthlete ? 'land your dream sponsorship' : 'find your perfect athlete ambassador'}. What would you like to know?`;
+    }
+
+    // Default
+    return `Great question! Here's what I'd suggest:\n\n${isAthlete ?
+      '1. Check your Sponsor-Ready score on your Profile tab\n2. Connect all your social accounts\n3. Browse your AI matches in Discover' :
+      '1. Review your top matches in the Discover tab\n2. Save athletes you like for comparison\n3. Connect with your highest-scoring matches'}\n\nAnything specific I can help with?`;
+  },
+
+  renderPanel() {
+    if (!this.open) return '';
+    return `
+      <div class="scout-panel" id="scoutPanel">
+        <div class="scout-header">
+          <div style="width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-size:16px">🤖</div>
+          <div style="flex:1">
+            <div style="font-size:14px;font-weight:700">AthLink Scout</div>
+            <div style="font-size:10px;color:var(--acc)">● Online — AI Assistant</div>
+          </div>
+          <button onclick="Scout.toggle()" class="btn-ghost" style="font-size:18px;color:var(--txt-d)">✕</button>
+        </div>
+        <div class="scout-body" id="scoutBody">
+          ${this.messages.map((m,i) => `
+            <div class="msg ${m.from==='user'?'msg-me':'msg-them'}" style="animation-delay:${i*0.02}s;white-space:pre-line">${escHtml(m.text)}</div>
+          `).join('')}
+          ${this.typing ? '<div class="msg msg-them" style="opacity:.6">Scout is thinking...</div>' : ''}
+        </div>
+        <div class="scout-input-bar">
+          <input id="scoutInput" class="chat-input" placeholder="Ask Scout anything..." onkeydown="if(event.key==='Enter'){Scout.send(this.value);this.value='';}" style="font-size:13px">
+          <button onclick="const i=document.getElementById('scoutInput');Scout.send(i.value);i.value='';" class="chat-send ready" style="width:36px;height:36px;font-size:15px">→</button>
+        </div>
+      </div>`;
+  },
+
+  renderFAB() {
+    return `<button class="scout-fab ${this.open?'open':''}" onclick="Scout.toggle()" aria-label="Open Scout assistant">
+      ${this.open ? '🤖 Scout' : '🤖'}
+    </button>`;
+  },
+};
+
+// ─── UI RENDER HELPERS ───────────────────────────────────
+function matchRing(score, size) {
+  size = size || 48;
+  const r=(size-6)/2, c=2*Math.PI*r, o=c-(score/100)*c;
+  const col = score>=85?'#00E68A':score>=70?'#00B8D4':score>=55?'#FFB800':'#FF5A5A';
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg)" class="match-ring">
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" class="score-ring-bg" stroke-width="3"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="3"
+      stroke-dasharray="${c}" stroke-dashoffset="${o}" stroke-linecap="round" class="score-ring-fill"/>
+    <text x="${size/2}" y="${size/2}" text-anchor="middle" dominant-baseline="central"
+      fill="white" font-size="${size*.26}" font-weight="700"
+      style="transform:rotate(90deg);transform-origin:center">${score}</text>
+  </svg>`;
+}
+
+function badge(text, cls) { return `<span class="badge ${cls||'badge-acc'}">${escHtml(text)}</span>`; }
+
+function socialBar(socials) {
+  const p = [{k:'ig',l:'IG',c:'#E1306C'},{k:'tt',l:'TT',c:'#ff0050'},{k:'x',l:'𝕏',c:'#1DA1F2'},{k:'yt',l:'YT',c:'#FF0000'}];
+  return `<div class="social-bar">${p.map(x => {
+    const d = socials[x.k];
+    if (!d || !d.followers) return '';
+    return `<div class="social-item"><div class="s-label" style="color:${x.c}">${x.l}</div><div class="s-val">${fmt(d.followers)}</div></div>`;
+  }).join('')}</div>`;
+}
+
+function sponsorScoreRing(score) {
+  const size=90,r=38,c=2*Math.PI*r,o=c-(score/100)*c;
+  const col = score>=80?'#00E68A':score>=60?'#00B8D4':score>=40?'#FFB800':'#FF5A5A';
+  return `<div style="text-align:center">
+    <svg width="${size}" height="${size}" style="transform:rotate(-90deg)">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" class="score-ring-bg" stroke-width="5"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5"
+        stroke-dasharray="${c}" stroke-dashoffset="${o}" stroke-linecap="round" class="score-ring-fill"/>
+      <text x="${size/2}" y="${size/2}" text-anchor="middle" dominant-baseline="central"
+        fill="white" font-size="22" font-weight="800"
+        style="transform:rotate(90deg);transform-origin:center">${score}</text>
+    </svg>
+    <div style="font-size:11px;color:var(--txt-m);margin-top:4px">Sponsor-Ready Score</div>
+  </div>`;
+}
+/* ATHLINK APP — State + Onboarding */
+const S={screen:'splash',userType:null,step:0,tab:'discover',selectedProfile:null,showChat:false,chatTarget:null,saved:[],chats:{},ob:{name:'',sport:'',level:'',industry:'',budget:'',values:[],goals:'',lookingFor:'',location:'',ig:'',tt:'',x:'',yt:''},connectingPlatform:null};
+function loadSavedState(){const d=Store.loadState();if(d&&d.screen==='main'){Object.assign(S,d);S.selectedProfile=null;S.showChat=false}}
+function persistState(){Store.saveState(S)}
+function updateOb(k,v){S.ob[k]=v;persistState();render()}
+function toggleVal(v){const i=S.ob.values.indexOf(v);if(i>=0)S.ob.values.splice(i,1);else if(S.ob.values.length<3)S.ob.values.push(v);persistState();render()}
+function notify(m){const d=document.createElement('div');d.className='toast';d.textContent='✓ '+m;document.body.appendChild(d);setTimeout(()=>d.remove(),3e3)}
+function toggleSave(id){const i=S.saved.indexOf(id);if(i>=0){S.saved.splice(i,1);notify('Removed')}else{S.saved.push(id);notify('Saved!')}persistState();render()}
+function goTab(t){S.tab=t;S.selectedProfile=null;if(t!=='messages')S.showChat=false;persistState();render()}
+function openChat(id){const p=[...DB.ATHLETES,...DB.SPONSORS].find(x=>x.id===id);if(!p)return;S.chatTarget=p;S.showChat=true;S.tab='messages';if(!S.chats[id])S.chats[id]=[{from:'sys',text:'You matched with '+p.name+'! Start the conversation.'}];persistState();render();setTimeout(()=>{const el=document.getElementById('chatMsgs');if(el)el.scrollTop=el.scrollHeight},80)}
+function sendMsg(id){const inp=document.getElementById('chatInput');if(!inp||!inp.value.trim())return;if(!S.chats[id])S.chats[id]=[];S.chats[id].push({from:'me',text:inp.value.trim()});persistState();render();setTimeout(()=>{const el=document.getElementById('chatMsgs');if(el)el.scrollTop=el.scrollHeight},50);const rr=["Thanks for reaching out! Let's explore this.","Great fit! Let's schedule a call.","Very interested — what are your terms?","Our values align perfectly!","Excited about this!"];setTimeout(()=>{S.chats[id].push({from:'them',text:rr[Math.floor(Math.random()*rr.length)]});persistState();render();setTimeout(()=>{const el=document.getElementById('chatMsgs');if(el)el.scrollTop=el.scrollHeight},50)},1200+Math.random()*1800)}
+function selectProfile(id){S.selectedProfile=[...DB.ATHLETES,...DB.SPONSORS].find(x=>x.id===id)||null;render();document.querySelector('.content')?.scrollTo(0,0)}
+/* ATHLINK APP — Render Engine */
+function render(){
+const app=document.getElementById('app');
+if(S.screen==='splash'){
+  app.innerHTML='<div style="flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column"><div style="animation:logoReveal 1.2s cubic-bezier(.34,1.56,.64,1) both"><div style="width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--bg);margin:0 auto 20px;box-shadow:0 0 60px rgba(0,230,138,0.3)">A</div></div><div style="animation:fadeUp .8s ease .6s both;text-align:center"><div style="font-size:30px;font-weight:800;letter-spacing:-.04em">Ath<span style="color:var(--acc)">Link</span></div><div style="font-size:11px;color:var(--txt-m);letter-spacing:.2em;text-transform:uppercase;margin-top:6px">Athlete × Sponsor Intelligence</div></div><div style="margin-top:36px;width:110px;height:3px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,0.05);animation:fadeIn 1s ease 1s both"><div style="height:100%;background:linear-gradient(90deg,#00E68A,#00B8D4);animation:shimmer 1.5s linear infinite;background-size:200% 100%"></div></div></div>';
+  setTimeout(()=>{S.screen='welcome';render()},2e3);return;
+}
+if(S.screen==='welcome'){
+  app.innerHTML='<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px"><div style="max-width:420px;width:100%;text-align:center;animation:fadeUp .5s ease both"><div style="width:58px;height:58px;border-radius:14px;margin:0 auto 22px;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:var(--bg)">A</div><h1 style="font-size:32px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px;line-height:1.1">Connect. Match.<br><span style="color:var(--acc)">Succeed.</span></h1><p style="font-size:14px;color:var(--txt-d);line-height:1.7;margin-bottom:36px;max-width:340px;margin-left:auto;margin-right:auto">AthLink uses AI to connect athletes with sponsors in minutes. A few quick questions and our algorithm does the rest.</p><div style="display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto"><button onclick="S.userType=\'athlete\';S.screen=\'onboard\';S.step=0;render()" class="btn" style="padding:16px;border-radius:14px;border:2px solid var(--acc);background:var(--acc-d);color:var(--acc);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">🏅 I\'m an Athlete</button><button onclick="S.userType=\'sponsor\';S.screen=\'onboard\';S.step=0;render()" class="btn" style="padding:16px;border-radius:14px;border:2px solid var(--sec);background:var(--sec-d);color:var(--sec);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px">🏢 I\'m a Sponsor</button></div><p style="font-size:11px;color:var(--txt-m);margin-top:28px">By continuing you agree to AthLink\'s Terms</p></div></div>';return;
+}
+if(S.screen==='onboard'){renderOnboard();return;}
+if(S.screen==='main'){renderMain();return;}
+}
+
+function renderOnboard(){
+const app=document.getElementById('app');
+const total=S.userType==='athlete'?4:3;
+const pct=((S.step+1)/total)*100;
+let c=S.userType==='athlete'?renderAthStep(S.step):renderSpnStep(S.step);
+app.innerHTML='<div style="flex:1;display:flex;flex-direction:column;padding:0 20px"><div style="padding:16px 0;display:flex;align-items:center;gap:14px;padding-top:calc(16px + var(--safe-t))"><button onclick="'+(S.step>0?"S.step--;render()":"S.screen='welcome';render()")+'" class="btn-ghost" style="font-size:20px;padding:8px">←</button><div class="progress-track" style="flex:1"><div class="progress-fill" style="width:'+pct+'%"></div></div><span style="font-size:11px;color:var(--txt-m);min-width:36px">'+((S.step+1)+'/'+total)+'</span></div><div style="flex:1;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding-bottom:28px"><div style="max-width:480px;width:100%;animation:fadeUp .4s ease both">'+c+'</div></div></div>';
+}
+
+function renderAthStep(step){
+if(step===0) return '<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">Let\'s get started 🏅</h2><p style="color:var(--txt-d);font-size:14px;margin-bottom:28px">Under 2 minutes to set up.</p><div style="display:flex;flex-direction:column;gap:16px"><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block">Your Name</label><input class="input" value="'+escHtml(S.ob.name)+'" oninput="updateOb(\'name\',this.value)" placeholder="Full name"></div><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:8px;display:block">Your Sport</label><div style="display:flex;flex-wrap:wrap;gap:6px">'+DB.SPORTS.map(s=>'<button class="chip '+(S.ob.sport===s?'on':'')+'" onclick="updateOb(\'sport\',\''+s+'\')">'+s+'</button>').join('')+'</div></div><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:8px;display:block">Level</label><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">'+DB.LEVELS.map(l=>'<button class="chip '+(S.ob.level===l?'on':'')+'" onclick="updateOb(\'level\',\''+l+'\')" style="text-align:center;padding:10px 4px;font-size:11px">'+l+'</button>').join('')+'</div></div></div><button class="btn btn-p w-full" '+(!S.ob.name||!S.ob.sport||!S.ob.level?'disabled':'')+' onclick="S.step=1;persistState();render()" style="margin-top:28px">Continue →</button>';
+
+if(step===1) return '<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">What drives you? ✨</h2><p style="color:var(--txt-d);font-size:14px;margin-bottom:28px">Pick up to 3 values — these power AI matching.</p><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:10px;display:block">Core Values</label><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px">'+DB.VALUES.map(v=>{const on=S.ob.values.includes(v),dim=!on&&S.ob.values.length>=3;return '<button class="chip '+(on?'on':'')+' '+(dim?'dim':'')+'" onclick="toggleVal(\''+v+'\')">'+v+'</button>'}).join('')+'</div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block">Goal</label><input class="input" value="'+escHtml(S.ob.goals)+'" oninput="updateOb(\'goals\',this.value)" placeholder="e.g. 2028 Olympics..."><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block;margin-top:16px">Region</label><div style="display:flex;flex-wrap:wrap;gap:6px">'+DB.LOCATIONS.map(l=>'<button class="chip '+(S.ob.location===l?'on':'')+'" onclick="updateOb(\'location\',\''+l+'\')" style="font-size:12px;padding:7px 12px">'+l+'</button>').join('')+'</div><button class="btn btn-p w-full" '+(S.ob.values.length===0?'disabled':'')+' onclick="S.step=2;persistState();render()" style="margin-top:28px">Continue →</button>';
+
+if(step===2) return '<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">Social Presence 📱</h2><p style="color:var(--txt-d);font-size:14px;margin-bottom:6px">Optional — connect for auto-matching.</p><div style="background:var(--acc-d);border-radius:var(--rad-s);padding:10px 14px;margin-bottom:24px;display:flex;align-items:center;gap:8px"><span style="color:var(--acc)">⟁</span><span style="font-size:12px;color:var(--acc)">AI auto-analyzes public profiles for engagement & demographics.</span></div><div style="display:flex;flex-direction:column;gap:12px">'+[{k:'ig',i:'📸',p:'Instagram handle'},{k:'tt',i:'🎵',p:'TikTok handle'},{k:'x',i:'𝕏',p:'X handle'},{k:'yt',i:'▶️',p:'YouTube channel'}].map(p=>'<div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;width:28px;text-align:center">'+p.i+'</span><input class="input" value="'+escHtml(S.ob[p.k])+'" oninput="updateOb(\''+p.k+'\',this.value)" placeholder="'+p.p+'" style="flex:1"></div>').join('')+'</div><div style="display:flex;gap:10px;margin-top:28px"><button class="btn btn-s" onclick="S.step=3;persistState();render()" style="flex:1">Skip</button><button class="btn btn-p" onclick="S.step=3;persistState();render()" style="flex:1">Continue →</button></div>';
+
+if(step===3){const ms=Engine.getMatches('athlete',{values:S.ob.values,sport:S.ob.sport,location:S.ob.location}).slice(0,3);
+return '<div style="text-align:center"><div style="font-size:56px;margin-bottom:14px;animation:float 3s ease-in-out infinite">🚀</div><h2 style="font-size:26px;font-weight:800;margin-bottom:10px">You\'re set, '+escHtml(S.ob.name.split(' ')[0])+'!</h2><p style="color:var(--txt-d);font-size:14px;max-width:340px;margin:0 auto 10px">AI found your best sponsor matches.</p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:28px;flex-wrap:wrap">'+badge(S.ob.sport)+' '+badge(S.ob.level,'badge-sec')+' '+S.ob.values.map(v=>badge(v,'badge-warn')).join(' ')+'</div><div class="card" style="padding:18px;max-width:340px;margin:0 auto 28px;text-align:left"><div style="font-size:11px;color:var(--txt-m);font-weight:700;margin-bottom:10px">AI MATCH PREVIEW</div>'+ms.map((m,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:7px 0;'+(i<ms.length-1?'border-bottom:1px solid var(--bdr)':'')+';animation:slideR .4s ease '+(i*.1+.3)+'s both"><span style="font-size:20px">'+(m.logo||'🏢')+'</span><div style="flex:1"><div style="font-size:13px;font-weight:600">'+m.name+'</div><div style="font-size:11px;color:var(--txt-m)">'+m.industry+'</div></div>'+matchRing(m.matchScore,34)+'</div>').join('')+'</div><button class="btn btn-p w-full" onclick="S.screen=\'main\';S.tab=\'discover\';Scout.init();persistState();render()" style="max-width:340px;padding:16px;font-size:16px">View My Matches →</button></div>';}
+return '';
+}
+
+function renderSpnStep(step){
+if(step===0) return '<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">Welcome, Partner 🏢</h2><p style="color:var(--txt-d);font-size:14px;margin-bottom:28px">Tell us about your brand.</p><div style="display:flex;flex-direction:column;gap:16px"><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block">Company Name</label><input class="input" value="'+escHtml(S.ob.name)+'" oninput="updateOb(\'name\',this.value)" placeholder="Brand name"></div><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:8px;display:block">Industry</label><div style="display:flex;flex-wrap:wrap;gap:6px">'+DB.INDUSTRIES.map(i=>'<button class="chip '+(S.ob.industry===i?'on-sec':'')+'" onclick="updateOb(\'industry\',\''+i+'\')">'+i+'</button>').join('')+'</div></div><div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:8px;display:block">Annual Budget</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+["$5K-25K","$25K-100K","$100K-500K","$500K+"].map(b=>'<button class="chip '+(S.ob.budget===b?'on-sec':'')+'" onclick="updateOb(\'budget\',\''+b+'\')" style="text-align:center">'+b+'</button>').join('')+'</div></div></div><button class="btn btn-p w-full" '+(!S.ob.name||!S.ob.industry||!S.ob.budget?'disabled':'')+' onclick="S.step=1;persistState();render()" style="margin-top:28px">Continue →</button>';
+
+if(step===1) return '<h2 style="font-size:26px;font-weight:800;margin-bottom:6px">What matters? 🎯</h2><p style="color:var(--txt-d);font-size:14px;margin-bottom:28px">Select values to match with aligned athletes.</p><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:10px;display:block">Brand Values (up to 3)</label><div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px">'+DB.VALUES.map(v=>{const on=S.ob.values.includes(v),dim=!on&&S.ob.values.length>=3;return '<button class="chip '+(on?'on-sec':'')+' '+(dim?'dim':'')+'" onclick="toggleVal(\''+v+'\')">'+v+'</button>'}).join('')+'</div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block">Region Preference</label><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px">'+DB.LOCATIONS.map(l=>'<button class="chip '+(S.ob.location===l?'on-sec':'')+'" onclick="updateOb(\'location\',\''+l+'\')" style="font-size:12px;padding:7px 12px">'+l+'</button>').join('')+'</div><label style="font-size:12px;color:var(--txt-d);font-weight:600;margin-bottom:6px;display:block">What are you looking for?</label><textarea class="input" oninput="updateOb(\'lookingFor\',this.value)" placeholder="e.g. High engagement, Olympic-level..." style="min-height:70px;line-height:1.6">'+escHtml(S.ob.lookingFor)+'</textarea><button class="btn btn-p w-full" '+(S.ob.values.length===0?'disabled':'')+' onclick="S.step=2;persistState();render()" style="margin-top:28px">Continue →</button>';
+
+if(step===2){const ms=Engine.getMatches('sponsor',{values:S.ob.values,preferredSports:[],preferredLocations:S.ob.location?[S.ob.location]:[]}).slice(0,3);
+return '<div style="text-align:center"><div style="font-size:56px;margin-bottom:14px;animation:float 3s ease-in-out infinite">⚡</div><h2 style="font-size:26px;font-weight:800;margin-bottom:10px">Perfect, '+escHtml(S.ob.name)+'!</h2><p style="color:var(--txt-d);font-size:14px;max-width:340px;margin:0 auto 10px">AI found your ideal athlete ambassadors.</p><div style="display:flex;gap:6px;justify-content:center;margin-bottom:28px;flex-wrap:wrap">'+badge(S.ob.industry,'badge-sec')+' '+badge(S.ob.budget,'badge-warn')+' '+S.ob.values.map(v=>badge(v)).join(' ')+'</div><div class="card" style="padding:18px;max-width:340px;margin:0 auto 28px;text-align:left"><div style="font-size:11px;color:var(--txt-m);font-weight:700;margin-bottom:10px">TOP MATCHES</div>'+ms.map((a,i)=>'<div style="display:flex;align-items:center;gap:10px;padding:7px 0;'+(i<ms.length-1?'border-bottom:1px solid var(--bdr)':'')+';animation:slideR .4s ease '+(i*.1+.3)+'s both"><span style="font-size:20px">'+a.img+'</span><div style="flex:1"><div style="font-size:13px;font-weight:600">'+a.name+'</div><div style="font-size:11px;color:var(--txt-m)">'+a.sport+' · '+a.level+'</div></div>'+matchRing(a.matchScore,34)+'</div>').join('')+'</div><button class="btn btn-p w-full" onclick="S.screen=\'main\';S.tab=\'discover\';Scout.init();persistState();render()" style="max-width:340px;padding:16px;font-size:16px">View My Matches →</button></div>';}
+return '';
+}
+/* ATHLINK APP — Main Screen Tabs */
+function renderMain(){
+const app=document.getElementById('app');
+const ini=S.ob.name?S.ob.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'??';
+let tc='';
+if(S.tab==='discover'&&!S.selectedProfile)tc=renderDiscover();
+else if(S.tab==='discover'&&S.selectedProfile)tc=renderDetail();
+else if(S.tab==='saved')tc=renderSaved();
+else if(S.tab==='messages'&&!S.showChat)tc=renderMsgList();
+else if(S.tab==='messages'&&S.showChat&&S.chatTarget)tc=renderChatView();
+else if(S.tab==='profile')tc=renderMyProfile();
+const hu=Object.keys(S.chats).length>0;
+app.innerHTML='<header class="app-header"><div class="app-logo"><div class="app-logo-mark">A</div><div class="app-logo-text">Ath<span>Link</span></div></div><div class="flex items-c gap-8">'+badge(S.userType==='athlete'?'🏅 Athlete':'🏢 Sponsor',S.userType==='athlete'?'badge-acc':'badge-sec')+'<div class="avatar-sm">'+ini+'</div></div></header><div class="content" id="mainContent">'+tc+'</div><nav class="bottom-nav">'+['discover','saved','messages','profile'].map(t=>{const ic={discover:'◎',saved:'★',messages:'💬',profile:'👤'};const lb={discover:'Discover',saved:'Saved',messages:'Messages',profile:'Profile'};return '<button class="nav-btn '+(S.tab===t?'active':'')+'" onclick="goTab(\''+t+'\')"><span class="n-icon">'+ic[t]+'</span><span class="n-label">'+lb[t]+'</span>'+(t==='messages'&&hu?'<div class="nav-dot"></div>':'')+'</button>'}).join('')+'</nav>'+Scout.renderFAB()+Scout.renderPanel();
+if(S.tab==='messages'&&S.showChat)setTimeout(()=>{const el=document.getElementById('chatMsgs');if(el)el.scrollTop=el.scrollHeight},60);
+}
+
+function renderDiscover(){
+const isSp=S.userType==='sponsor';
+const ms=Engine.getMatches(S.userType,{values:S.ob.values,preferredSports:[],preferredLocations:S.ob.location?[S.ob.location]:[],sport:S.ob.sport,location:S.ob.location});
+return '<h2 style="font-size:22px;font-weight:800;margin-bottom:4px">'+(isSp?'Athlete Matches':'Sponsor Matches')+' ⟁</h2><p style="color:var(--txt-d);font-size:13px;margin-bottom:18px">Ranked by AI compatibility</p><div class="discover-grid" style="display:flex;flex-direction:column;gap:12px">'+ms.map((p,i)=>{
+const isA=p.type==='athlete';
+const reach=isA?p.totalFollowers:0;
+const reasons=p.matchReasons||[];
+const sv=S.saved.includes(p.id);
+return '<div class="card card-press" onclick="selectProfile(\''+p.id+'\')" style="padding:16px;animation:fadeUp .4s ease '+(i*.05)+'s both"><div style="display:flex;gap:12px;align-items:flex-start"><div class="profile-icon">'+(isA?p.img:p.logo)+'</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px"><div><div style="display:flex;align-items:center;gap:5px"><span style="font-weight:700;font-size:15px">'+p.name+'</span>'+(p.verified?'<span style="font-size:11px;color:var(--acc)">✓</span>':'')+'</div><div style="font-size:12px;color:var(--txt-d)">'+(isA?p.sport+' · '+p.level+' · '+p.country:p.industry)+'</div></div>'+matchRing(p.matchScore,44)+'</div><p style="font-size:12px;color:var(--txt-d);line-height:1.5;margin-bottom:8px" class="line-clamp-2">'+p.bio+'</p>'+(isA?'<div style="display:flex;gap:14px;margin-bottom:8px;flex-wrap:wrap"><span style="font-size:11px;color:var(--txt-m)">Reach: <strong style="color:var(--txt)">'+fmt(reach)+'</strong></span><span style="font-size:11px;color:var(--txt-m)">Eng: <strong style="color:var(--acc)">'+p.avgEngagement+'%</strong></span><span style="font-size:11px;color:var(--txt-m)">Growth: <strong style="color:var(--sec)">+'+p.monthlyGrowth+'%</strong></span></div>':'<div style="display:flex;gap:14px;margin-bottom:8px"><span style="font-size:11px;color:var(--txt-m)">Budget: <strong style="color:var(--warn)">'+p.budget+'</strong></span><span style="font-size:11px;color:var(--txt-m)">Deals: <strong>'+p.activeDeals+'</strong></span></div>')+'<div style="display:flex;flex-wrap:wrap;gap:4px">'+p.values.map(v=>badge(v)).join('')+'</div>'+(reasons.length?'<div class="match-why"><div class="mw-title">⟁ WHY THIS MATCH</div>'+reasons.slice(0,3).map(r=>'<div class="mw-item">• '+r+'</div>').join('')+'</div>':'')+'</div></div></div>';
+}).join('')+'</div>';
+}
+
+function renderDetail(){
+const p=S.selectedProfile;if(!p)return '';
+const isA=p.type==='athlete';
+const reach=isA?p.totalFollowers:0;
+const reasons=p.matchReasons||Engine.getMatchReasons(isA?p:{values:S.ob.values},isA?{values:S.ob.values}:p);
+const sv=S.saved.includes(p.id);
+let h='<button onclick="S.selectedProfile=null;render()" style="background:none;border:none;color:var(--txt-d);cursor:pointer;font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:6px">← Back</button>';
+h+='<div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:22px"><div class="profile-icon profile-icon-lg">'+(isA?p.img:p.logo)+'</div><div style="flex:1"><div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;flex-wrap:wrap"><h2 style="font-size:22px;font-weight:800">'+p.name+'</h2>'+(p.verified?badge('✓ Verified'):'')+'</div><div style="font-size:13px;color:var(--txt-d);margin-bottom:8px">'+(isA?p.sport+' · '+p.level+' · '+p.country:p.industry)+'</div><div style="display:flex;align-items:center;gap:10px">'+matchRing(p.matchScore,42)+'<span style="font-size:12px;color:var(--txt-d)">AI Match</span></div></div></div>';
+h+='<p style="font-size:14px;color:var(--txt-d);line-height:1.7;margin-bottom:22px">'+p.bio+'</p>';
+if(reasons.length) h+='<div style="background:var(--acc-d);border:1px solid var(--acc-g);border-radius:var(--rad);padding:14px;margin-bottom:22px"><div style="font-size:11px;font-weight:700;color:var(--acc);margin-bottom:6px">⟁ AI MATCH ANALYSIS</div>'+reasons.map(r=>'<div style="font-size:12px;color:rgba(0,230,138,0.85);line-height:1.6">• '+r+'</div>').join('')+'</div>';
+if(isA){
+  h+='<div style="margin-bottom:22px"><h3 style="font-size:12px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Social Media Reach</h3>'+socialBar(p.socials)+'<div style="display:flex;justify-content:space-between;padding:11px 14px;background:var(--acc-d);border-radius:var(--rad-s);margin-top:8px"><span style="font-size:13px;font-weight:600">Total Reach</span><span style="font-size:14px;font-weight:700;color:var(--acc)">'+fmt(reach)+'</span></div></div>';
+  h+='<div class="stat-grid" style="margin-bottom:22px"><div class="stat-box"><div class="stat-label">Engagement</div><div class="stat-val" style="color:var(--acc)">'+p.avgEngagement+'%</div></div><div class="stat-box"><div class="stat-label">Growth</div><div class="stat-val" style="color:var(--sec)">+'+p.monthlyGrowth+'%</div></div></div>';
+  h+='<div style="margin-bottom:22px"><h3 style="font-size:12px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Audience</h3><div class="card" style="padding:14px">'+Object.entries(p.audienceDemo).map(([k,v])=>'<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bdr)"><span style="font-size:12px;color:var(--txt-m);text-transform:capitalize">'+k.replace(/([A-Z])/g,' $1')+'</span><span style="font-size:12px;font-weight:600">'+v+'</span></div>').join('')+'</div></div>';
+  h+='<div style="margin-bottom:22px"><h3 style="font-size:12px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Achievements</h3>'+p.achievements.map(a=>'<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><span style="color:var(--warn);font-size:11px">★</span><span style="font-size:13px">'+a+'</span></div>').join('')+'</div>';
+  if(p.goals) h+='<div style="margin-bottom:22px"><h3 style="font-size:12px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Goal</h3><p style="font-size:14px;line-height:1.6">'+p.goals+'</p></div>';
+  h+='<div class="card" style="padding:14px;margin-bottom:22px"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-size:12px;color:var(--txt-m)">Sponsorship Range</span><span style="font-weight:700;color:var(--warn)">'+p.askingRange+'</span></div><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--txt-m)">Availability</span><span style="font-weight:600;color:var(--acc)">'+p.availability+'</span></div></div>';
+} else {
+  h+='<div class="stat-grid" style="margin-bottom:22px"><div class="stat-box"><div class="stat-label">Budget</div><div class="stat-val" style="color:var(--warn);font-size:16px">'+p.budget+'</div></div><div class="stat-box"><div class="stat-label">Active Deals</div><div class="stat-val" style="color:var(--acc)">'+p.activeDeals+'</div></div></div>';
+  h+='<div style="margin-bottom:22px"><h3 style="font-size:12px;font-weight:700;color:var(--txt-m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Looking For</h3>'+p.lookingFor.map(l=>'<div style="display:flex;align-items:center;gap:7px;margin-bottom:5px"><span style="color:var(--sec);font-size:11px">◎</span><span style="font-size:13px">'+l+'</span></div>').join('')+'</div>';
+  h+='<div class="card" style="padding:14px;margin-bottom:22px"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><span style="font-size:12px;color:var(--txt-m)">Target Demo</span><span style="font-weight:600">'+p.targetDemo+'</span></div><div style="display:flex;justify-content:space-between"><span style="font-size:12px;color:var(--txt-m)">Avg Deal Length</span><span style="font-weight:600;color:var(--acc)">'+p.avgDealLength+'</span></div></div>';
+}
+h+='<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:22px">'+p.values.map(v=>badge(v)).join('')+'</div>';
+h+='<div style="display:flex;gap:10px"><button class="btn btn-p" onclick="event.stopPropagation();openChat(\''+p.id+'\');notify(\'Connected with '+p.name+'!\')" style="flex:2">Connect 🤝</button><button class="btn btn-s" onclick="event.stopPropagation();toggleSave(\''+p.id+'\')" style="flex:1">'+(sv?'★ Saved':'☆ Save')+'</button></div>';
+return '<div style="max-width:560px">'+h+'</div>';
+}
+
+function renderSaved(){
+const ms=Engine.getMatches(S.userType,{values:S.ob.values,preferredSports:[],preferredLocations:S.ob.location?[S.ob.location]:[],sport:S.ob.sport,location:S.ob.location}).filter(p=>S.saved.includes(p.id));
+let h='<h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Saved ★</h2><p style="color:var(--txt-d);font-size:13px;margin-bottom:18px">Your shortlist</p>';
+if(!ms.length) return h+'<div style="text-align:center;padding:50px 0;color:var(--txt-m)"><div style="font-size:44px;margin-bottom:10px">☆</div><p style="font-size:14px">No saved profiles yet.</p></div>';
+return h+'<div style="display:flex;flex-direction:column;gap:10px">'+ms.map((p,i)=>'<div class="card card-press" onclick="selectProfile(\''+p.id+'\');S.tab=\'discover\';render()" style="padding:14px;display:flex;align-items:center;gap:12px;animation:fadeUp .3s ease '+(i*.05)+'s both"><span style="font-size:26px">'+(p.type==='athlete'?p.img:p.logo)+'</span><div style="flex:1"><div style="font-weight:600;font-size:14px">'+p.name+'</div><div style="font-size:12px;color:var(--txt-d)">'+(p.type==='athlete'?p.sport+' · '+p.level:p.industry)+'</div></div>'+matchRing(p.matchScore,38)+'</div>').join('')+'</div>';
+}
+
+function renderMsgList(){
+const convos=Object.keys(S.chats);
+let h='<h2 style="font-size:22px;font-weight:800;margin-bottom:4px">Messages 💬</h2><p style="color:var(--txt-d);font-size:13px;margin-bottom:18px">Your conversations</p>';
+if(!convos.length) return h+'<div style="text-align:center;padding:50px 0;color:var(--txt-m)"><div style="font-size:44px;margin-bottom:10px">💬</div><p style="font-size:14px">No conversations yet.</p></div>';
+return h+'<div style="display:flex;flex-direction:column;gap:8px">'+convos.map(pid=>{
+const pr=[...DB.ATHLETES,...DB.SPONSORS].find(p=>p.id===pid);if(!pr)return '';
+const msgs=S.chats[pid];const last=msgs[msgs.length-1];
+return '<div class="card card-press" onclick="S.chatTarget='+JSON.stringify(pr).replace(/"/g,'&quot;')+';S.showChat=true;render();setTimeout(()=>{const el=document.getElementById(\'chatMsgs\');if(el)el.scrollTop=el.scrollHeight},80)" style="padding:14px;display:flex;align-items:center;gap:12px"><span style="font-size:26px">'+(pr.type==='athlete'?pr.img:pr.logo)+'</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">'+pr.name+'</div><div style="font-size:12px;color:var(--txt-m)" class="truncate">'+(last.from==='me'?'You: ':'')+last.text+'</div></div></div>';
+}).join('')+'</div>';
+}
+
+function renderChatView(){
+const p=S.chatTarget;const msgs=S.chats[p.id]||[];
+return '<div style="display:flex;flex-direction:column;height:calc(100dvh - var(--header-h) - var(--nav-h) - 40px)"><div style="display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--bdr);margin-bottom:10px;flex-shrink:0"><button onclick="S.showChat=false;render()" class="btn-ghost" style="font-size:16px">←</button><span style="font-size:22px">'+(p.type==='athlete'?p.img:p.logo)+'</span><div><div style="font-weight:600;font-size:14px">'+p.name+'</div><div style="font-size:10px;color:var(--acc)">● Online</div></div></div><div id="chatMsgs" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-bottom:10px">'+msgs.map((m,i)=>'<div class="msg msg-'+(m.from==='me'?'me':m.from==='sys'?'sys':'them')+'" style="animation-delay:'+(i*.02)+'s">'+escHtml(m.text)+'</div>').join('')+'</div><div class="chat-input-bar"><input id="chatInput" class="chat-input" placeholder="Type a message..." onkeydown="if(event.key===\'Enter\')sendMsg(\''+p.id+'\')"><button onclick="sendMsg(\''+p.id+'\')" class="chat-send ready">→</button></div></div>';
+}
+
+function renderMyProfile(){
+const ini=S.ob.name?S.ob.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase():'??';
+const ms=Engine.getMatches(S.userType,{values:S.ob.values,preferredSports:[],preferredLocations:S.ob.location?[S.ob.location]:[],sport:S.ob.sport,location:S.ob.location});
+const isA=S.userType==='athlete';
+const sScore=isA?Engine.calcSponsorScore({name:S.ob.name,sport:S.ob.sport,level:S.ob.level,bio:'',goals:S.ob.goals,values:S.ob.values,verified:false,achievements:[],socials:{ig:{connected:!!S.ob.ig},tt:{connected:!!S.ob.tt},x:{connected:!!S.ob.x},yt:{connected:!!S.ob.yt}},avgEngagement:0}):0;
+let h='<h2 style="font-size:22px;font-weight:800;margin-bottom:18px">My Profile 👤</h2>';
+h+='<div class="card" style="padding:22px;max-width:460px">';
+h+='<div style="display:flex;align-items:center;gap:14px;margin-bottom:22px"><div style="width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#00E68A,#00B8D4);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--bg)">'+ini+'</div><div><h3 style="font-size:18px;font-weight:700">'+escHtml(S.ob.name)+'</h3><div style="font-size:13px;color:var(--txt-d)">'+(isA?S.ob.sport+' · '+S.ob.level:S.ob.industry+' · '+S.ob.budget)+'</div></div></div>';
+if(isA) h+='<div style="margin-bottom:22px">'+sponsorScoreRing(sScore)+'</div>';
+if(S.ob.goals) h+='<div style="margin-bottom:18px"><div style="font-size:11px;color:var(--txt-m);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Goal</div><p style="font-size:14px;line-height:1.5">'+escHtml(S.ob.goals)+'</p></div>';
+h+='<div style="margin-bottom:18px"><div style="font-size:11px;color:var(--txt-m);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px">Values</div><div style="display:flex;gap:5px;flex-wrap:wrap">'+S.ob.values.map(v=>badge(v)).join('')+'</div></div>';
+if(isA&&(S.ob.ig||S.ob.tt||S.ob.x||S.ob.yt)){
+  h+='<div style="margin-bottom:18px"><div style="font-size:11px;color:var(--txt-m);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px">Connected Socials</div>';
+  if(S.ob.ig) h+='<div style="font-size:13px;color:var(--txt-d);margin-bottom:3px">📸 @'+escHtml(S.ob.ig)+'</div>';
+  if(S.ob.tt) h+='<div style="font-size:13px;color:var(--txt-d);margin-bottom:3px">🎵 @'+escHtml(S.ob.tt)+'</div>';
+  if(S.ob.x) h+='<div style="font-size:13px;color:var(--txt-d);margin-bottom:3px">𝕏 @'+escHtml(S.ob.x)+'</div>';
+  if(S.ob.yt) h+='<div style="font-size:13px;color:var(--txt-d);margin-bottom:3px">▶️ '+escHtml(S.ob.yt)+'</div>';
+  h+='</div>';
+}
+h+='<div class="stat-grid" style="margin-bottom:18px"><div class="stat-box" style="text-align:center"><div class="stat-val" style="color:var(--acc)">'+ms.length+'</div><div class="stat-label">Matches</div></div><div class="stat-box" style="text-align:center"><div class="stat-val" style="color:var(--sec)">'+S.saved.length+'</div><div class="stat-label">Saved</div></div></div>';
+h+='<button class="btn btn-s w-full" onclick="Store.clear();location.reload()">Sign Out</button></div>';
+return h;
+}
+
+// ─── INIT ─────────────────────────────────────────────
+Scout.init();
+loadSavedState();
+render();
+</script>
+</body>
+</html>
